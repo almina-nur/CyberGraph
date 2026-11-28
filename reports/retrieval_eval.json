@@ -2,42 +2,57 @@
   "k": 3,
   "summary": {
     "all": {
-      "cases": 8,
+      "cases": 16,
       "lexical": {
-        "precision_at_k": 0.3333,
-        "recall_at_k": 0.5,
-        "f1_at_k": 0.375
+        "precision_at_k": 0.3854,
+        "recall_at_k": 0.5667,
+        "f1_at_k": 0.4333
+      },
+      "anchor_prefix": {
+        "precision_at_k": 0.8021,
+        "recall_at_k": 0.9594,
+        "f1_at_k": 0.8359
       },
       "graph_augmented": {
-        "precision_at_k": 0.8333,
-        "recall_at_k": 1.0,
-        "f1_at_k": 0.875
+        "precision_at_k": 0.8021,
+        "recall_at_k": 0.9594,
+        "f1_at_k": 0.8359
       }
     },
     "name_lookup": {
-      "cases": 4,
+      "cases": 8,
       "lexical": {
-        "precision_at_k": 0.6666,
+        "precision_at_k": 0.6042,
         "recall_at_k": 1.0,
-        "f1_at_k": 0.75
+        "f1_at_k": 0.7208
+      },
+      "anchor_prefix": {
+        "precision_at_k": 0.6042,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.7208
       },
       "graph_augmented": {
-        "precision_at_k": 0.6666,
+        "precision_at_k": 0.6042,
         "recall_at_k": 1.0,
-        "f1_at_k": 0.75
+        "f1_at_k": 0.7208
       }
     },
     "relationship": {
-      "cases": 4,
+      "cases": 8,
       "lexical": {
-        "precision_at_k": 0.0,
-        "recall_at_k": 0.0,
-        "f1_at_k": 0.0
+        "precision_at_k": 0.1667,
+        "recall_at_k": 0.1333,
+        "f1_at_k": 0.1458
+      },
+      "anchor_prefix": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.9187,
+        "f1_at_k": 0.9509
       },
       "graph_augmented": {
         "precision_at_k": 1.0,
-        "recall_at_k": 1.0,
-        "f1_at_k": 1.0
+        "recall_at_k": 0.9187,
+        "f1_at_k": 0.9509
       }
     }
   },
@@ -60,6 +75,17 @@
           "recall_at_k": 0.0,
           "f1_at_k": 0.0
         },
+        "anchor_prefix": {
+          "ranked": [
+            "T1059.001",
+            "T1059.004",
+            "T1059.006"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
         "graph_augmented": {
           "ranked": [
             "T1059.001",
@@ -81,6 +107,15 @@
       ],
       "methods": {
         "lexical": {
+          "ranked": [
+            "T1059.001"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
+        "anchor_prefix": {
           "ranked": [
             "T1059.001"
           ],
@@ -118,6 +153,17 @@
           "recall_at_k": 0.0,
           "f1_at_k": 0.0
         },
+        "anchor_prefix": {
+          "ranked": [
+            "T1003.001",
+            "T1003.002",
+            "T1003.004"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
         "graph_augmented": {
           "ranked": [
             "T1003.001",
@@ -139,6 +185,15 @@
       ],
       "methods": {
         "lexical": {
+          "ranked": [
+            "T1003.001"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
+        "anchor_prefix": {
           "ranked": [
             "T1003.001"
           ],
@@ -176,6 +231,17 @@
           "recall_at_k": 0.0,
           "f1_at_k": 0.0
         },
+        "anchor_prefix": {
+          "ranked": [
+            "T1110.001",
+            "T1110.002",
+            "T1110.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
         "graph_augmented": {
           "ranked": [
             "T1110.001",
@@ -197,6 +263,17 @@
       ],
       "methods": {
         "lexical": {
+          "ranked": [
+            "T1110.001",
+            "T1110.002",
+            "T1110.003"
+          ],
+          "k": 3,
+          "precision_at_k": 0.3333,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.5
+        },
+        "anchor_prefix": {
           "ranked": [
             "T1110.001",
             "T1110.002",
@@ -238,6 +315,17 @@
           "recall_at_k": 0.0,
           "f1_at_k": 0.0
         },
+        "anchor_prefix": {
+          "ranked": [
+            "T1566.001",
+            "T1566.002",
+            "T1566.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
         "graph_augmented": {
           "ranked": [
             "T1566.001",
@@ -269,6 +357,17 @@
           "recall_at_k": 1.0,
           "f1_at_k": 0.5
         },
+        "anchor_prefix": {
+          "ranked": [
+            "T1566.001",
+            "T1566.002",
+            "T1566.003"
+          ],
+          "k": 3,
+          "precision_at_k": 0.3333,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.5
+        },
         "graph_augmented": {
           "ranked": [
             "T1566.001",
@@ -281,7 +380,353 @@
           "f1_at_k": 0.5
         }
       }
+    },
+    {
+      "id": "accounts-children",
+      "category": "relationship",
+      "relevant": [
+        "T1087.001",
+        "T1087.002",
+        "T1087.003",
+        "T1087.004"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1087",
+            "T1003.002",
+            "T1069"
+          ],
+          "k": 3,
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1_at_k": 0.0
+        },
+        "anchor_prefix": {
+          "ranked": [
+            "T1087.001",
+            "T1087.002",
+            "T1087.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.75,
+          "f1_at_k": 0.8571
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1087.001",
+            "T1087.002",
+            "T1087.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.75,
+          "f1_at_k": 0.8571
+        }
+      }
+    },
+    {
+      "id": "groups-children",
+      "category": "relationship",
+      "relevant": [
+        "T1069.001",
+        "T1069.002",
+        "T1069.003"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1069",
+            "T1069.001",
+            "T1069.002"
+          ],
+          "k": 3,
+          "precision_at_k": 0.6667,
+          "recall_at_k": 0.6667,
+          "f1_at_k": 0.6667
+        },
+        "anchor_prefix": {
+          "ranked": [
+            "T1069.001",
+            "T1069.002",
+            "T1069.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1069.001",
+            "T1069.002",
+            "T1069.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        }
+      }
+    },
+    {
+      "id": "creation-children",
+      "category": "relationship",
+      "relevant": [
+        "T1136.001",
+        "T1136.002",
+        "T1136.003"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1136",
+            "T1003.002",
+            "T1087"
+          ],
+          "k": 3,
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1_at_k": 0.0
+        },
+        "anchor_prefix": {
+          "ranked": [
+            "T1136.001",
+            "T1136.002",
+            "T1136.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1136.001",
+            "T1136.002",
+            "T1136.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        }
+      }
+    },
+    {
+      "id": "scheduling-children",
+      "category": "relationship",
+      "relevant": [
+        "T1053.002",
+        "T1053.003",
+        "T1053.005",
+        "T1053.006",
+        "T1053.007"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1053",
+            "T1053.005",
+            "T1053.007"
+          ],
+          "k": 3,
+          "precision_at_k": 0.6667,
+          "recall_at_k": 0.4,
+          "f1_at_k": 0.5
+        },
+        "anchor_prefix": {
+          "ranked": [
+            "T1053.005",
+            "T1053.007",
+            "T1053.002"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.6,
+          "f1_at_k": 0.75
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1053.005",
+            "T1053.007",
+            "T1053.002"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.6,
+          "f1_at_k": 0.75
+        }
+      }
+    },
+    {
+      "id": "local-account",
+      "category": "name_lookup",
+      "relevant": [
+        "T1087.001",
+        "T1136.001"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1087.001",
+            "T1136.001",
+            "T1003.002"
+          ],
+          "k": 3,
+          "precision_at_k": 0.6667,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.8
+        },
+        "anchor_prefix": {
+          "ranked": [
+            "T1087.001",
+            "T1136.001",
+            "T1003.002"
+          ],
+          "k": 3,
+          "precision_at_k": 0.6667,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.8
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1087.001",
+            "T1136.001",
+            "T1003.002"
+          ],
+          "k": 3,
+          "precision_at_k": 0.6667,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.8
+        }
+      }
+    },
+    {
+      "id": "scheduled-task",
+      "category": "name_lookup",
+      "relevant": [
+        "T1053.005"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1053",
+            "T1053.005"
+          ],
+          "k": 3,
+          "precision_at_k": 0.5,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.6667
+        },
+        "anchor_prefix": {
+          "ranked": [
+            "T1053",
+            "T1053.005"
+          ],
+          "k": 3,
+          "precision_at_k": 0.5,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.6667
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1053",
+            "T1053.005"
+          ],
+          "k": 3,
+          "precision_at_k": 0.5,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.6667
+        }
+      }
+    },
+    {
+      "id": "cloud-groups",
+      "category": "name_lookup",
+      "relevant": [
+        "T1069.003"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1069.003",
+            "T1069",
+            "T1069.001"
+          ],
+          "k": 3,
+          "precision_at_k": 0.3333,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.5
+        },
+        "anchor_prefix": {
+          "ranked": [
+            "T1069.003",
+            "T1069",
+            "T1069.001"
+          ],
+          "k": 3,
+          "precision_at_k": 0.3333,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.5
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1069.003",
+            "T1069",
+            "T1069.001"
+          ],
+          "k": 3,
+          "precision_at_k": 0.3333,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.5
+        }
+      }
+    },
+    {
+      "id": "domain-account",
+      "category": "name_lookup",
+      "relevant": [
+        "T1087.002",
+        "T1136.002"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1087.002",
+            "T1136.002",
+            "T1003.002"
+          ],
+          "k": 3,
+          "precision_at_k": 0.6667,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.8
+        },
+        "anchor_prefix": {
+          "ranked": [
+            "T1087.002",
+            "T1136.002",
+            "T1003.002"
+          ],
+          "k": 3,
+          "precision_at_k": 0.6667,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.8
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1087.002",
+            "T1136.002",
+            "T1003.002"
+          ],
+          "k": 3,
+          "precision_at_k": 0.6667,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.8
+        }
+      }
     }
   ],
-  "fixture_sha256": "8e6b06b859c565e3e1be5e574164bb89732b455bb1a658190a5b83833a975727"
+  "fixture_sha256": "1a1a2088bd764c6e0d9201e27593bd5225f8a68448a4d11cbcb4140b97bbf798"
 }

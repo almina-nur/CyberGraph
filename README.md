@@ -30,15 +30,15 @@ python -m pip install -e .
 python -m experiments.eval_retrieval --output reports/retrieval_eval.json
 ```
 
-The [evaluation fixture](experiments/retrieval_cases.json) contains eight analyst queries over a fixed, attributed slice of MITRE ATT&CK Enterprise. It includes four name lookups and four sub-technique queries with a supplied parent ID. Both methods use the same catalog and query. The graph method additionally prioritizes verified sub-technique edges for the supplied parent.
+The [evaluation fixture](experiments/retrieval_cases.json) contains 16 curated queries over public MITRE ATT&CK Enterprise catalog entries. The relationship tasks supply the same parent ID to the ID-prefix and graph methods. The lexical method uses the query text. Several name queries have more than one relevant ID.
 
-| Query type | Cases | Lexical Recall@3 | Graph-assisted Recall@3 |
-| --- | ---: | ---: | ---: |
-| Name lookup | 4 | 1.0000 | 1.0000 |
-| Relationship | 4 | 0.0000 | 1.0000 |
-| Overall | 8 | 0.5000 | 1.0000 |
+| Query type | Cases | Lexical Recall@3 | ID-prefix Recall@3 | Graph-assisted Recall@3 |
+| --- | ---: | ---: | ---: | ---: |
+| Name lookup | 8 | 1.0000 | 1.0000 | 1.0000 |
+| Relationship | 8 | 0.1333 | 0.9187 | 0.9187 |
+| Overall | 16 | 0.5667 | 0.9594 | 0.9594 |
 
-The [JSON report](reports/retrieval_eval.json) includes per-query ranks and Precision@3, Recall@3, and F1@3. The existing metrics count precision over the number of returned results when fewer than three are found. The graph results validate lookup of catalogued edges given a parent ID. The fixture covers one relationship type and a subset of the catalog, so the scores apply to this fixture. Anchor identification and retrieval on a full snapshot are separate evaluation tasks.
+The [JSON report](reports/retrieval_eval.json) includes per-query ranks and Precision@3, Recall@3, and F1@3. The existing metric computes precision over returned results when fewer than three are available. The ID-prefix and graph methods tie on this fixture because ATT&CK sub-technique IDs encode this parent relationship. The study covers a curated single-relation subset with supplied parent IDs. It leaves automatic parent identification, other relationship types and full-catalog retrieval open.
 
 ## Repository Structure
 

@@ -14,6 +14,7 @@ from cybergraph.evaluation.metrics import evaluate_top_k
 
 ROOT = Path(__file__).resolve().parent
 METRICS = ("precision_at_k", "recall_at_k", "f1_at_k")
+METHODS = ("lexical", "anchor_prefix", "graph_augmented")
 
 
 def terms(text):
@@ -48,7 +49,12 @@ def evaluate(fixture, k):
         related = children.get(anchor, set())
         graph = sorted(related, key=lambda key: (-overlap[key], key))
         graph.extend(key for key in lexical if key not in related)
-        rankings = {"lexical": lexical, "graph_augmented": graph}
+        prefix_matches = {
+            key for key in node_names if anchor is not None and key.startswith(f"{anchor}.")
+        }
+        prefix = sorted(prefix_matches, key=lambda key: (-overlap[key], key))
+        prefix.extend(key for key in lexical if key not in prefix_matches)
+        rankings = {"lexical": lexical, "anchor_prefix": prefix, "graph_augmented": graph}
         results.append({
             "id": case["id"],
             "category": case["category"],
@@ -77,7 +83,7 @@ def summarize(cases):
                 metric: round(mean(case["methods"][method][metric] for case in cases), 4)
                 for metric in METRICS
             }
-            for method in ("lexical", "graph_augmented")
+            for method in METHODS
         },
     }
 

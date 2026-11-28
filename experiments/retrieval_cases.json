@@ -4,7 +4,11 @@
     "https://attack.mitre.org/techniques/T1059/",
     "https://attack.mitre.org/techniques/T1003/",
     "https://attack.mitre.org/techniques/T1110/",
-    "https://attack.mitre.org/techniques/T1566/"
+    "https://attack.mitre.org/techniques/T1566/",
+    "https://attack.mitre.org/techniques/T1087/",
+    "https://attack.mitre.org/techniques/T1069/",
+    "https://attack.mitre.org/techniques/T1136/",
+    "https://attack.mitre.org/techniques/T1053/"
   ],
   "nodes": [
     {
@@ -70,6 +74,82 @@
     {
       "id": "T1566.003",
       "name": "Spearphishing via Service"
+    },
+    {
+      "id": "T1087",
+      "name": "Account Discovery"
+    },
+    {
+      "id": "T1087.001",
+      "name": "Local Account"
+    },
+    {
+      "id": "T1087.002",
+      "name": "Domain Account"
+    },
+    {
+      "id": "T1087.003",
+      "name": "Email Account"
+    },
+    {
+      "id": "T1087.004",
+      "name": "Cloud Account"
+    },
+    {
+      "id": "T1069",
+      "name": "Permission Groups Discovery"
+    },
+    {
+      "id": "T1069.001",
+      "name": "Local Groups"
+    },
+    {
+      "id": "T1069.002",
+      "name": "Domain Groups"
+    },
+    {
+      "id": "T1069.003",
+      "name": "Cloud Groups"
+    },
+    {
+      "id": "T1136",
+      "name": "Create Account"
+    },
+    {
+      "id": "T1136.001",
+      "name": "Local Account"
+    },
+    {
+      "id": "T1136.002",
+      "name": "Domain Account"
+    },
+    {
+      "id": "T1136.003",
+      "name": "Cloud Account"
+    },
+    {
+      "id": "T1053",
+      "name": "Scheduled Task/Job"
+    },
+    {
+      "id": "T1053.002",
+      "name": "At"
+    },
+    {
+      "id": "T1053.003",
+      "name": "Cron"
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task"
+    },
+    {
+      "id": "T1053.006",
+      "name": "Systemd Timers"
+    },
+    {
+      "id": "T1053.007",
+      "name": "Container Orchestration Job"
     }
   ],
   "edges": [
@@ -131,6 +211,81 @@
     {
       "child": "T1566.003",
       "parent": "T1566",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1087.001",
+      "parent": "T1087",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1087.002",
+      "parent": "T1087",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1087.003",
+      "parent": "T1087",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1087.004",
+      "parent": "T1087",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1069.001",
+      "parent": "T1069",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1069.002",
+      "parent": "T1069",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1069.003",
+      "parent": "T1069",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1136.001",
+      "parent": "T1136",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1136.002",
+      "parent": "T1136",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1136.003",
+      "parent": "T1136",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1053.002",
+      "parent": "T1053",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1053.003",
+      "parent": "T1053",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1053.005",
+      "parent": "T1053",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1053.006",
+      "parent": "T1053",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1053.007",
+      "parent": "T1053",
       "type": "subtechnique-of"
     }
   ],
@@ -209,6 +364,87 @@
       "query": "Spearphishing Attachment",
       "relevant": [
         "T1566.001"
+      ]
+    },
+    {
+      "id": "accounts-children",
+      "category": "relationship",
+      "query": "Which sub-techniques are catalogued under Account Discovery?",
+      "anchor": "T1087",
+      "relevant": [
+        "T1087.001",
+        "T1087.002",
+        "T1087.003",
+        "T1087.004"
+      ]
+    },
+    {
+      "id": "groups-children",
+      "category": "relationship",
+      "query": "Which sub-techniques are catalogued under Permission Groups Discovery?",
+      "anchor": "T1069",
+      "relevant": [
+        "T1069.001",
+        "T1069.002",
+        "T1069.003"
+      ]
+    },
+    {
+      "id": "creation-children",
+      "category": "relationship",
+      "query": "Which sub-techniques are catalogued under Create Account?",
+      "anchor": "T1136",
+      "relevant": [
+        "T1136.001",
+        "T1136.002",
+        "T1136.003"
+      ]
+    },
+    {
+      "id": "scheduling-children",
+      "category": "relationship",
+      "query": "Which sub-techniques are catalogued under Scheduled Task/Job?",
+      "anchor": "T1053",
+      "relevant": [
+        "T1053.002",
+        "T1053.003",
+        "T1053.005",
+        "T1053.006",
+        "T1053.007"
+      ]
+    },
+    {
+      "id": "local-account",
+      "category": "name_lookup",
+      "query": "Local Account",
+      "relevant": [
+        "T1087.001",
+        "T1136.001"
+      ]
+    },
+    {
+      "id": "scheduled-task",
+      "category": "name_lookup",
+      "query": "Scheduled Task",
+      "relevant": [
+        "T1053.005"
+      ]
+    },
+    {
+      "id": "cloud-groups",
+      "category": "name_lookup",
+      "query": "Cloud Groups",
+      "relevant": [
+        "T1069.003"
+      ]
+    },
+    {
+      "id": "domain-account",
+      "category": "name_lookup",
+      "query": "Domain Account",
+      "relevant": [
+        "T1087.002",
+        "T1136.002"
       ]
     }
   ]
