@@ -53,7 +53,11 @@ class ThreatTextExtractor:
     """Kural tabanli IOC/CVE cikarimi ve MITRE ATT&CK sozluk eslestiricisi."""
 
     def __init__(self, attack_aliases: Optional[dict[str, tuple[str, str]]] = None) -> None:
-        self.attack_aliases: dict[str, tuple[str, str]] = attack_aliases or {}
+        self.attack_aliases: dict[str, tuple[str, str]] = dict(attack_aliases or {})
+        self._attack_patterns = [
+            (alias, re.compile(r"(?<![a-zA-Z0-9_-])" + re.escape(alias) + r"(?![a-zA-Z0-9_-])"))
+            for alias in sorted(self.attack_aliases, key=len, reverse=True)
+        ]
 
     @classmethod
     def from_attack_objects(cls, objects: Iterable[dict]) -> "ThreatTextExtractor":
@@ -181,10 +185,7 @@ class ThreatTextExtractor:
         matches: list[ExtractedEntity] = []
         seen_keys: set[tuple[str, str]] = set()
 
-        for alias in sorted(self.attack_aliases.keys(), key=len, reverse=True):
-            pattern = re.compile(
-                r"""(?<![a-zA-Z0-9_-])""" + re.escape(alias) + r"""(?![a-zA-Z0-9_-])"""
-            )
+        for alias, pattern in self._attack_patterns:
             if pattern.search(lower_text):
                 ext_id, stix_type = self.attack_aliases[alias]
                 dedup_key = (stix_type, ext_id)

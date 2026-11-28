@@ -1,3 +1,4 @@
+import pytest
 from unittest.mock import MagicMock, patch
 from fastapi.testclient import TestClient
 
@@ -6,7 +7,10 @@ from cybergraph.extraction.extractor import ExtractedEntity, ThreatTextExtractor
 from cybergraph.intelligence.investigation import ChainHopSummary, InvestigationReport
 from cybergraph.intelligence.queries import EntityResult, RelationshipResult
 
-client = TestClient(app)
+@pytest.fixture
+def client():
+    with TestClient(app) as test_client:
+        yield test_client
 
 
 def _mock_db_service():
@@ -47,7 +51,7 @@ def _mock_db_service():
     return svc
 
 
-def test_health_and_entity_endpoints():
+def test_health_and_entity_endpoints(client):
     mock_svc = _mock_db_service()
     app.dependency_overrides[get_db_service] = lambda: mock_svc
     try:
@@ -66,7 +70,7 @@ def test_health_and_entity_endpoints():
         app.dependency_overrides.clear()
 
 
-def test_investigate_endpoint():
+def test_investigate_endpoint(client):
     mock_svc = _mock_db_service()
     app.dependency_overrides[get_db_service] = lambda: mock_svc
     try:
@@ -106,7 +110,7 @@ def test_investigate_endpoint():
         app.dependency_overrides.clear()
 
 
-def test_investigate_endpoint_includes_chain_summaries():
+def test_investigate_endpoint_includes_chain_summaries(client):
     mock_svc = _mock_db_service()
     fake_report = InvestigationReport(
         indicators=[],
@@ -144,3 +148,18 @@ def test_investigate_endpoint_includes_chain_summaries():
     payload = resp.json()
     assert len(payload["chain_summaries"]) == 1
     assert payload["chain_summaries"][0]["anchor_key"] == "IOC-DOM-001"
+
+
+def test_lifespan_shares_and_closes_graph_service(monkeypatch):
+    monkeypatch.setenv("NEO4J_URI", "bolt://localhost:7687")
+    monkeypatch.setenv("NEO4J_USER", "test")
+    monkeypatch.setenv("NEO4J_PASSWORD", "test-only")
+    with patch("backend.api.main.GraphQueryService", return_value=_mock_db_service()) as factory:
+        with patch("backend.api.main.load_extractor", return_value=ThreatTextExtractor()) as loader:
+            with TestClient(app) as test_client:
+                assert test_client.get("/health").status_code == 200
+                assert test_client.get("/health").status_code == 200
+                factory.assert_called_once()
+                loader.assert_called_once()
+                factory.return_value.close.assert_not_called()
+            factory.return_value.close.assert_called_once()

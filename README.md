@@ -46,16 +46,10 @@ The [JSON report](reports/retrieval_eval.json) includes per-query ranks and Prec
 CyberGraph/
 |-- backend/
 |   |-- api/
-|   |-- services/
-|   |-- schemas/
 |   `-- Dockerfile
 |-- src/cybergraph/
-|   |-- ingestion/
-|   |-- normalization/
 |   |-- extraction/
-|   |-- graph/
 |   |-- intelligence/
-|   |-- analysis/
 |   `-- evaluation/
 |-- dashboard/
 |   |-- app.py
