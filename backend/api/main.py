@@ -1,5 +1,6 @@
+from contextlib import asynccontextmanager
 from typing import Optional
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import FastAPI, HTTPException, Depends, Request
 from pydantic import BaseModel
 import os
 from pathlib import Path
@@ -13,30 +14,41 @@ load_dotenv()
 
 ROOT = Path(__file__).resolve().parents[2]
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    uri = os.getenv("NEO4J_URI")
+    user = os.getenv("NEO4J_USER")
+    password = os.getenv("NEO4J_PASSWORD")
+    app.state.extractor = load_extractor()
+    service = GraphQueryService(uri, user, password) if uri and user and password else None
+    app.state.graph_service = service
+    try:
+        yield
+    finally:
+        if service is not None:
+            service.close()
+
+
 app = FastAPI(
     title="CyberGraph API",
     description="AI-Driven Cyber Threat Intelligence and Knowledge Graph Platform",
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 
-def get_db_service():
-    """Her istekte veritabani baglantisini yonetir."""
-    uri = os.getenv("NEO4J_URI")
-    user = os.getenv("NEO4J_USER")
-    password = os.getenv("NEO4J_PASSWORD")
-
-    if not uri or not user or not password:
+def get_db_service(request: Request) -> GraphQueryService:
+    service = request.app.state.graph_service
+    if service is None:
         raise HTTPException(status_code=500, detail="Neo4j kimlik bilgileri eksik.")
-
-    svc = GraphQueryService(uri, user, password)
-    try:
-        yield svc
-    finally:
-        svc.close()
+    return service
 
 
-def get_extractor() -> ThreatTextExtractor:
+def get_extractor(request: Request) -> ThreatTextExtractor:
+    return request.app.state.extractor
+
+
+def load_extractor() -> ThreatTextExtractor:
     """Yerel STIX ornek verisi varsa sozluk cikariciyi yukler."""
     for candidate in (
         ROOT / "data/samples/attack_entities.json",
@@ -165,12 +177,13 @@ def get_relationships(
 def investigate_report(
     payload: InvestigateRequest,
     svc: GraphQueryService = Depends(get_db_service),
+    extractor: ThreatTextExtractor = Depends(get_extractor),
 ):
     """Tehdit metninden IOC/CVE ve ATT&CK varliklari cikarip bilgi grafigiyle iliskilendirir."""
     if not payload.text.strip():
         raise HTTPException(status_code=400, detail="Text must not be empty.")
 
-    service = ThreatInvestigationService(extractor=get_extractor(), query_service=svc)
+    service = ThreatInvestigationService(extractor=extractor, query_service=svc)
     report = service.investigate_text(
         payload.text, max_neighbors_per_entity=payload.max_neighbors_per_entity
     )

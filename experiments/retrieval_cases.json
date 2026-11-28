@@ -1,0 +1,215 @@
+{
+  "description": "Curated subset of public MITRE ATT&CK Enterprise technique names and subtechnique links. The listed children are exhaustive only within this fixture.",
+  "sources": [
+    "https://attack.mitre.org/techniques/T1059/",
+    "https://attack.mitre.org/techniques/T1003/",
+    "https://attack.mitre.org/techniques/T1110/",
+    "https://attack.mitre.org/techniques/T1566/"
+  ],
+  "nodes": [
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter"
+    },
+    {
+      "id": "T1059.001",
+      "name": "PowerShell"
+    },
+    {
+      "id": "T1059.004",
+      "name": "Unix Shell"
+    },
+    {
+      "id": "T1059.006",
+      "name": "Python"
+    },
+    {
+      "id": "T1003",
+      "name": "OS Credential Dumping"
+    },
+    {
+      "id": "T1003.001",
+      "name": "LSASS Memory"
+    },
+    {
+      "id": "T1003.002",
+      "name": "Security Account Manager"
+    },
+    {
+      "id": "T1003.004",
+      "name": "LSA Secrets"
+    },
+    {
+      "id": "T1110",
+      "name": "Brute Force"
+    },
+    {
+      "id": "T1110.001",
+      "name": "Password Guessing"
+    },
+    {
+      "id": "T1110.002",
+      "name": "Password Cracking"
+    },
+    {
+      "id": "T1110.003",
+      "name": "Password Spraying"
+    },
+    {
+      "id": "T1566",
+      "name": "Phishing"
+    },
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment"
+    },
+    {
+      "id": "T1566.002",
+      "name": "Spearphishing Link"
+    },
+    {
+      "id": "T1566.003",
+      "name": "Spearphishing via Service"
+    }
+  ],
+  "edges": [
+    {
+      "child": "T1059.001",
+      "parent": "T1059",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1059.004",
+      "parent": "T1059",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1059.006",
+      "parent": "T1059",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1003.001",
+      "parent": "T1003",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1003.002",
+      "parent": "T1003",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1003.004",
+      "parent": "T1003",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1110.001",
+      "parent": "T1110",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1110.002",
+      "parent": "T1110",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1110.003",
+      "parent": "T1110",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1566.001",
+      "parent": "T1566",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1566.002",
+      "parent": "T1566",
+      "type": "subtechnique-of"
+    },
+    {
+      "child": "T1566.003",
+      "parent": "T1566",
+      "type": "subtechnique-of"
+    }
+  ],
+  "cases": [
+    {
+      "id": "scripting-children",
+      "category": "relationship",
+      "query": "Which sub-techniques are catalogued under Command and Scripting Interpreter?",
+      "anchor": "T1059",
+      "relevant": [
+        "T1059.001",
+        "T1059.004",
+        "T1059.006"
+      ]
+    },
+    {
+      "id": "scripting-lookup",
+      "category": "name_lookup",
+      "query": "PowerShell",
+      "relevant": [
+        "T1059.001"
+      ]
+    },
+    {
+      "id": "credentials-children",
+      "category": "relationship",
+      "query": "Which sub-techniques are catalogued under OS Credential Dumping?",
+      "anchor": "T1003",
+      "relevant": [
+        "T1003.001",
+        "T1003.002",
+        "T1003.004"
+      ]
+    },
+    {
+      "id": "credentials-lookup",
+      "category": "name_lookup",
+      "query": "LSASS Memory",
+      "relevant": [
+        "T1003.001"
+      ]
+    },
+    {
+      "id": "authentication-children",
+      "category": "relationship",
+      "query": "Which sub-techniques are catalogued under Brute Force?",
+      "anchor": "T1110",
+      "relevant": [
+        "T1110.001",
+        "T1110.002",
+        "T1110.003"
+      ]
+    },
+    {
+      "id": "authentication-lookup",
+      "category": "name_lookup",
+      "query": "Password Guessing",
+      "relevant": [
+        "T1110.001"
+      ]
+    },
+    {
+      "id": "phishing-children",
+      "category": "relationship",
+      "query": "Which sub-techniques are catalogued under Phishing?",
+      "anchor": "T1566",
+      "relevant": [
+        "T1566.001",
+        "T1566.002",
+        "T1566.003"
+      ]
+    },
+    {
+      "id": "phishing-lookup",
+      "category": "name_lookup",
+      "query": "Spearphishing Attachment",
+      "relevant": [
+        "T1566.001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "k": 3,
+  "summary": {
+    "all": {
+      "cases": 8,
+      "lexical": {
+        "precision_at_k": 0.3333,
+        "recall_at_k": 0.5,
+        "f1_at_k": 0.375
+      },
+      "graph_augmented": {
+        "precision_at_k": 0.8333,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.875
+      }
+    },
+    "name_lookup": {
+      "cases": 4,
+      "lexical": {
+        "precision_at_k": 0.6666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.75
+      },
+      "graph_augmented": {
+        "precision_at_k": 0.6666,
+        "recall_at_k": 1.0,
+        "f1_at_k": 0.75
+      }
+    },
+    "relationship": {
+      "cases": 4,
+      "lexical": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "f1_at_k": 0.0
+      },
+      "graph_augmented": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "f1_at_k": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "scripting-children",
+      "category": "relationship",
+      "relevant": [
+        "T1059.001",
+        "T1059.004",
+        "T1059.006"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1059"
+          ],
+          "k": 3,
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1_at_k": 0.0
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1059.001",
+            "T1059.004",
+            "T1059.006"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        }
+      }
+    },
+    {
+      "id": "scripting-lookup",
+      "category": "name_lookup",
+      "relevant": [
+        "T1059.001"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1059.001"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1059.001"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        }
+      }
+    },
+    {
+      "id": "credentials-children",
+      "category": "relationship",
+      "relevant": [
+        "T1003.001",
+        "T1003.002",
+        "T1003.004"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1003"
+          ],
+          "k": 3,
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1_at_k": 0.0
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1003.001",
+            "T1003.002",
+            "T1003.004"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        }
+      }
+    },
+    {
+      "id": "credentials-lookup",
+      "category": "name_lookup",
+      "relevant": [
+        "T1003.001"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1003.001"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1003.001"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        }
+      }
+    },
+    {
+      "id": "authentication-children",
+      "category": "relationship",
+      "relevant": [
+        "T1110.001",
+        "T1110.002",
+        "T1110.003"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1110"
+          ],
+          "k": 3,
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1_at_k": 0.0
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1110.001",
+            "T1110.002",
+            "T1110.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        }
+      }
+    },
+    {
+      "id": "authentication-lookup",
+      "category": "name_lookup",
+      "relevant": [
+        "T1110.001"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1110.001",
+            "T1110.002",
+            "T1110.003"
+          ],
+          "k": 3,
+          "precision_at_k": 0.3333,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.5
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1110.001",
+            "T1110.002",
+            "T1110.003"
+          ],
+          "k": 3,
+          "precision_at_k": 0.3333,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.5
+        }
+      }
+    },
+    {
+      "id": "phishing-children",
+      "category": "relationship",
+      "relevant": [
+        "T1566.001",
+        "T1566.002",
+        "T1566.003"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1566"
+          ],
+          "k": 3,
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1_at_k": 0.0
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1566.001",
+            "T1566.002",
+            "T1566.003"
+          ],
+          "k": 3,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "f1_at_k": 1.0
+        }
+      }
+    },
+    {
+      "id": "phishing-lookup",
+      "category": "name_lookup",
+      "relevant": [
+        "T1566.001"
+      ],
+      "methods": {
+        "lexical": {
+          "ranked": [
+            "T1566.001",
+            "T1566.002",
+            "T1566.003"
+          ],
+          "k": 3,
+          "precision_at_k": 0.3333,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.5
+        },
+        "graph_augmented": {
+          "ranked": [
+            "T1566.001",
+            "T1566.002",
+            "T1566.003"
+          ],
+          "k": 3,
+          "precision_at_k": 0.3333,
+          "recall_at_k": 1.0,
+          "f1_at_k": 0.5
+        }
+      }
+    }
+  ],
+  "fixture_sha256": "8e6b06b859c565e3e1be5e574164bb89732b455bb1a658190a5b83833a975727"
+}

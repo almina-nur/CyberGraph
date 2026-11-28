@@ -23,22 +23,33 @@ Planned experimental tracks:
 2. **Graph-Based Relationship Analysis:** Exploring graph traversal and candidate relationships while keeping verified intelligence distinct from predicted relationships.
 3. **Threat Intelligence Retrieval:** Evaluating retrieval performance (`Precision@K`, `Recall@K`, `F1`) for analyst investigations.
 
+### First retrieval benchmark
+
+```sh
+python -m pip install -e .
+python -m experiments.eval_retrieval --output reports/retrieval_eval.json
+```
+
+The [evaluation fixture](experiments/retrieval_cases.json) contains eight analyst queries over a fixed, attributed slice of MITRE ATT&CK Enterprise. It includes four name lookups and four sub-technique queries with a supplied parent ID. Both methods use the same catalog and query. The graph method additionally prioritizes verified sub-technique edges for the supplied parent.
+
+| Query type | Cases | Lexical Recall@3 | Graph-assisted Recall@3 |
+| --- | ---: | ---: | ---: |
+| Name lookup | 4 | 1.0000 | 1.0000 |
+| Relationship | 4 | 0.0000 | 1.0000 |
+| Overall | 8 | 0.5000 | 1.0000 |
+
+The [JSON report](reports/retrieval_eval.json) includes per-query ranks and Precision@3, Recall@3, and F1@3. The existing metrics count precision over the number of returned results when fewer than three are found. The graph results validate lookup of catalogued edges given a parent ID. The fixture covers one relationship type and a subset of the catalog, so the scores apply to this fixture. Anchor identification and retrieval on a full snapshot are separate evaluation tasks.
+
 ## Repository Structure
 
 ```text
 CyberGraph/
 |-- backend/
 |   |-- api/
-|   |-- services/
-|   |-- schemas/
 |   `-- Dockerfile
 |-- src/cybergraph/
-|   |-- ingestion/
-|   |-- normalization/
 |   |-- extraction/
-|   |-- graph/
 |   |-- intelligence/
-|   |-- analysis/
 |   `-- evaluation/
 |-- dashboard/
 |   |-- app.py
