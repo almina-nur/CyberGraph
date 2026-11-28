@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 from cybergraph.extraction.extractor import ExtractedEntity, ThreatTextExtractor
 from cybergraph.intelligence.queries import GraphQueryService
@@ -60,63 +59,26 @@ class ThreatInvestigationService:
                 return item
         return None
 
-    def _resolve_source_type(self, rel, seen_sources: dict[str, Optional[str]]) -> Optional[str]:
-        """Gelen iliskide kaynak dugumun tipini guvenli sekilde cozumler."""
-        direct_type = getattr(rel, "source_type", None)
-        if direct_type:
-            return direct_type
-
-        src_key = getattr(rel, "source_key", None)
-        if not src_key:
-            return None
-
-        if src_key not in seen_sources:
-            entity = self.query_service.get_entity(src_key)
-            resolved = getattr(entity, "type", None) if entity is not None else None
-            if resolved is None and src_key.startswith("G") and src_key[1:].isdigit():
-                resolved = "intrusion-set"
-            seen_sources[src_key] = resolved
-
-        return seen_sources[src_key]
-
-    def _build_chain_for_indicator(self, indicator: ExtractedEntity) -> Optional[ChainHopSummary]:
-        """Bir IOC dugumunden zararli yazilim, aktor ve teknik zincirini cikarir."""
+    def _build_chain_for_indicator(self, indicator: ExtractedEntity) -> ChainHopSummary | None:
         ioc_node = self._find_matching_ioc_node(indicator)
         if not ioc_node:
             return None
 
-        malware_keys: list[str] = []
-        malware_labels: list[str] = []
-        actor_labels: list[str] = []
-        technique_labels: list[str] = []
+        rows = self.query_service.get_indicator_chain(ioc_node.key)
 
-        for rel in self.query_service.get_outgoing_relationships(ioc_node.key, limit=15):
-            if rel.target_type == "malware":
-                if rel.target_key not in malware_keys:
-                    malware_keys.append(rel.target_key)
-                    malware_labels.append(f"{rel.target_name} ({rel.target_key})")
-
-        seen_sources: dict[str, Optional[str]] = {}
-        for m_key in malware_keys[:5]:
-            for inc in self.query_service.get_incoming_relationships(m_key, limit=25):
-                if self._resolve_source_type(inc, seen_sources) == "intrusion-set":
-                    label = f"{inc.source_name} ({inc.source_key})"
-                    if label not in actor_labels:
-                        actor_labels.append(label)
-
-            for out in self.query_service.get_outgoing_relationships(m_key, limit=25):
-                if out.target_type == "attack-pattern":
-                    label = f"{out.target_name} ({out.target_key})"
-                    if label not in technique_labels:
-                        technique_labels.append(label)
+        def labels(items):
+            formatted = (f"{item['name']} ({item['key']})" for item in items)
+            return list(dict.fromkeys(formatted))[:10]
 
         return ChainHopSummary(
             anchor_key=ioc_node.key,
             anchor_name=ioc_node.name,
             anchor_type=ioc_node.type,
-            related_malware=malware_labels[:10],
-            related_actors=actor_labels[:10],
-            related_techniques=technique_labels[:10],
+            related_malware=labels(rows),
+            related_actors=labels(actor for row in rows for actor in row["actors"]),
+            related_techniques=labels(
+                technique for row in rows for technique in row["techniques"]
+            ),
         )
 
     def investigate_text(self, text: str, max_neighbors_per_entity: int = 10) -> InvestigationReport:

@@ -115,6 +115,41 @@ class GraphQueryService:
                 external_id=row["external_id"],
             )
 
+    def get_indicator_chain(self, anchor_key: str) -> list[dict]:
+        """Return a bounded malware/actor/technique chain in one round trip."""
+        cypher = """
+            MATCH (:Entity {key: $key})-[:RELATED]->(malware:Entity {type: 'malware'})
+            WITH DISTINCT malware
+            ORDER BY malware.name, malware.key
+            LIMIT 10
+            WITH collect(malware) AS malware_nodes
+            UNWIND malware_nodes AS malware
+            CALL {
+                WITH malware, malware_nodes
+                WITH malware, malware_nodes
+                WHERE malware IN malware_nodes[..5]
+                MATCH (actor:Entity {type: 'intrusion-set'})-[:RELATED]->(malware)
+                WITH DISTINCT actor
+                ORDER BY actor.name, actor.key
+                LIMIT 25
+                RETURN collect({key: actor.key, name: actor.name}) AS actors
+            }
+            CALL {
+                WITH malware, malware_nodes
+                WITH malware, malware_nodes
+                WHERE malware IN malware_nodes[..5]
+                MATCH (malware)-[:RELATED]->(technique:Entity {type: 'attack-pattern'})
+                WITH DISTINCT technique
+                ORDER BY technique.name, technique.key
+                LIMIT 25
+                RETURN collect({key: technique.key, name: technique.name}) AS techniques
+            }
+            RETURN malware.key AS key, malware.name AS name, actors, techniques
+            ORDER BY name, key
+        """
+        with self._driver.session() as session:
+            return [dict(row) for row in session.run(cypher, key=anchor_key)]
+
     # ----- Komsular ve iliskiler -----
 
     def get_outgoing_relationships(

@@ -85,48 +85,12 @@ def test_investigate_text_traces_ioc_chain():
             external_id="IOC-DOM-001",
         )
     ]
-    query_svc.get_entity.return_value = EntityResult(
-        key="G0016",
-        name="APT29",
-        type="intrusion-set",
-        description="Sample actor",
-        external_id="G0016",
-    )
-    query_svc.get_outgoing_relationships.side_effect = [
-        [
-            RelationshipResult(
-                source_key="IOC-DOM-001",
-                source_name="malicious-domain.example.com",
-                rel_type="indicates",
-                target_key="S0154",
-                target_name="Cobalt Strike",
-                target_type="malware",
-                source="sample-ioc-feed",
-            )
-        ],
-        [
-            RelationshipResult(
-                source_key="S0154",
-                source_name="Cobalt Strike",
-                rel_type="uses",
-                target_key="T1059.001",
-                target_name="PowerShell",
-                target_type="attack-pattern",
-                source="mitre-attack",
-            )
-        ],
-    ]
-    query_svc.get_incoming_relationships.return_value = [
-        RelationshipResult(
-            source_key="G0016",
-            source_name="APT29",
-            rel_type="uses",
-            target_key="S0154",
-            target_name="Cobalt Strike",
-            target_type="malware",
-            source="mitre-attack",
-        )
-    ]
+    query_svc.get_indicator_chain.return_value = [{
+        "key": "S0154",
+        "name": "Cobalt Strike",
+        "actors": [{"key": "G0016", "name": "APT29"}],
+        "techniques": [{"key": "T1059.001", "name": "PowerShell"}],
+    }]
 
     service = ThreatInvestigationService(extractor=extractor, query_service=query_svc)
     report = service.investigate_text("Observed malicious-domain.example.com")
@@ -137,3 +101,5 @@ def test_investigate_text_traces_ioc_chain():
     assert "Cobalt Strike (S0154)" in chain.related_malware
     assert "APT29 (G0016)" in chain.related_actors
     assert "PowerShell (T1059.001)" in chain.related_techniques
+    query_svc.get_indicator_chain.assert_called_once_with("IOC-DOM-001")
+    query_svc.get_outgoing_relationships.assert_not_called()
